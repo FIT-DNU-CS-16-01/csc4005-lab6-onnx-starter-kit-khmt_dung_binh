@@ -63,6 +63,9 @@ def main() -> None:
             args.output_name: {0: "batch_size"},
         }
 
+    # Disable MHA fast path to avoid aten::_native_multi_head_attention export error (torch 2.6+)
+    torch.backends.mha.set_fastpath_enabled(False)
+
     torch.onnx.export(
         model,
         dummy_input,
